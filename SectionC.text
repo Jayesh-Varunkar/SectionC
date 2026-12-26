@@ -1,0 +1,27 @@
+Section C:
+
+C02: 
+CREATE INDEX idx_readings_device_time
+ON readings (device_id, recorded_at);
+
+SELECT
+    COUNT(r.id) AS reading_count,
+    AVG(r.value) AS avg_value,
+    MAX(r.value) AS max_value
+FROM devices d
+LEFT JOIN readings r
+    ON r.device_id = d.id
+    AND r.recorded_at >= :start
+    AND r.recorded_at < :end
+WHERE d.id = :device_id
+AND d.tenant_id = :tenant_id;
+
+
+Section C:
+
+C02:
+>I will start by splitting the data systimatically with a small space between dataset so going work (features) will not get leak in the future information. 
+>Before going to hard/complex model, I benchmark a simple rolling z-score(A test score which should not be over pass) or The baseline against an Isolation Forest or seasonal residual model. 
+>And like incidents are rare and false alarms burn out on-call teams, I will evaluate using checking small details, run again rather than accuracy.
+> Once it goes live, I will keep an eye on overall alert volume, spot-check operator feedback to track real-world precision, and watch for feature or score drift.
+
